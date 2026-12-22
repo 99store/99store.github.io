@@ -126,6 +126,33 @@ body.has-cart .wrap{padding-bottom:120px}
 .mk-svg line{stroke:#b9b9b9;stroke-width:1;vector-effect:non-scaling-stroke}
 .mk-svg circle{fill:#fff;stroke:#8a8a8a;stroke-width:1;vector-effect:non-scaling-stroke}
 .mk-t{position:absolute;font-size:12px;line-height:1;color:#6b6b6b;white-space:nowrap;pointer-events:none;font-weight:500}
+.qty button{display:flex;align-items:center;justify-content:center;padding:0;-webkit-appearance:none;appearance:none}.qty svg{display:block;flex:none}
+#cart{background:#fff;color:#111}
+#cart .gate-x{color:#111;border-color:#c9c9c9}
+#cart .ci{border-color:#e6e6e6}#cart .ci img{border:1px solid #ececec}#cart .ci small{color:#6b6b6b}
+#cart .qty button{color:#111;border-color:#c9c9c9}
+#cart .sum{color:#5f5f5f}#cart .sum.t{color:#111}
+#cart .g-order{background:#111;color:#fff}
+#cart .g-add{background:#fff;color:#111;border-color:#c9c9c9}
+#cart :is(button,a):focus-visible{outline-color:#111}
+#gate{padding-bottom:0}
+#gate h2{margin:20px 0 0;font-size:1.4rem;line-height:1.45}
+.g-buy{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;padding-bottom:18px;border-bottom:1px solid #262626}
+.g-buy .g-price,.g-buy .g-ship{margin:0}
+#gate .g-label{margin:18px 0 12px}
+#gate .sws{padding:0 5px}
+.g-h{font-size:1.05rem;font-weight:700;margin:26px 0 10px}
+#gate .g-feats{margin:0;gap:0;background:#121212;border:1px solid #262626;border-radius:16px;padding:2px 16px}
+#gate .g-feats li{background:none;border:0;border-radius:0;padding:13px 30px 13px 0;font-size:.95rem}
+#gate .g-feats li+li{border-top:1px solid #262626}
+#gate .g-feats li::before{right:0;top:15px}
+.g-specs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.g-specs li{border:1px solid #333;border-radius:12px;padding:7px 12px;font-size:.88rem;line-height:1.5;color:#d6d6d6}
+.g-bar{position:sticky;bottom:0;z-index:2;margin:26px -18px 0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid #262626}
+.g-bar .g-warn{margin:0 0 10px;font-size:.92rem}
+.g-acts{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.g-acts .g-order,.g-acts .g-add{margin:0;padding:14px 8px;font-size:1rem;line-height:1.5;border:1px solid #fff}
+.g-acts .g-add{border-color:#666}
 </style>
 </head>
 <body>
@@ -155,22 +182,26 @@ body.has-cart .wrap{padding-bottom:120px}
     <div class="g-pic" id="gPic"><img id="gImg" alt=""></div>
     <div class="g-emoji" id="gEmoji" hidden></div>
     <h2 id="gName"></h2>
-    <p class="g-desc" id="gDesc"></p>
+    <div class="g-buy"><div class="g-price" id="gPrice"></div><p class="g-ship" id="gShip"></p></div>
+    <div class="g-pick">
+      <div class="g-label" id="gLabel">اللون: <b id="gColor"></b></div>
+      <div class="sws" id="gSw"></div>
+      <div class="g-label" id="gOptLabel"><span id="gOptTitle"></span> <b id="gOptName"></b></div>
+      <div class="opts" id="gOpts"></div>
+      <div class="g-label" id="gBrandLabel" hidden></div>
+      <div class="opts" id="gBrands" hidden></div>
+      <div class="g-label" id="gModelLabel" hidden></div>
+      <select class="g-select" id="gModel" hidden aria-label="الموديل"></select>
+      <p class="g-note" id="gModelNote" hidden>اكتب اسم موديل هاتفك بالواتساب وسنؤكد لك التوفر.</p>
+    </div>
+    <h3 class="g-h" id="gFeatsH">المميزات</h3>
     <ul class="g-feats" id="gFeats"></ul>
-    <div class="g-price" id="gPrice"></div>
-    <p class="g-ship" id="gShip"></p>
-    <div class="g-label" id="gLabel">اللون: <b id="gColor"></b></div>
-    <div class="sws" id="gSw"></div>
-    <div class="g-label" id="gOptLabel"><span id="gOptTitle"></span> <b id="gOptName"></b></div>
-    <div class="opts" id="gOpts"></div>
-    <div class="g-label" id="gBrandLabel" hidden></div>
-    <div class="opts" id="gBrands" hidden></div>
-    <div class="g-label" id="gModelLabel" hidden></div>
-    <select class="g-select" id="gModel" hidden aria-label="الموديل"></select>
-    <p class="g-note" id="gModelNote" hidden>اكتب اسم موديل هاتفك بالواتساب وسنؤكد لك التوفر.</p>
-    <a class="g-order" id="gOrder" href="#" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-    <p class="g-warn" id="gWarn" role="alert" hidden>اختر نوع هاتفك والموديل أولاً حتى نجهز لك القطعة الصحيحة.</p>
-    <button type="button" class="g-add" id="gAdd">أضف للسلة</button>
+    <h3 class="g-h">المواصفات</h3>
+    <ul class="g-specs" id="gDesc"></ul>
+    <div class="g-bar">
+      <p class="g-warn" id="gWarn" role="alert" hidden>اختر نوع هاتفك والموديل أولاً حتى نجهز لك القطعة الصحيحة.</p>
+      <div class="g-acts"><a class="g-order" id="gOrder" href="#" target="_blank" rel="noopener">اطلب عبر واتساب</a><button type="button" class="g-add" id="gAdd">أضف للسلة</button></div>
+    </div>
   </div>
 </div>
 
@@ -424,7 +455,7 @@ function pickOpt(k){
 }
 function openGate(i){
   gp=PRODUCTS[i]; lastFocus=document.activeElement; curColor=""; curOpt=""; curBrand=""; curModel="";
-  gName.textContent=gp.name; gDesc.textContent=gp.desc; gFeats.innerHTML=(FEATS[gp.name]||[]).map(t=>"<li>"+t+"</li>").join(""); gPrice.innerHTML=fmt(gp.price)+" <small>"+CURRENCY+"</small>"; document.getElementById("gShip").textContent="+ أجرة التوصيل "+fmt(DELIVERY)+" "+CURRENCY; gAdd.textContent="أضف للسلة"; gWarn.hidden=true;
+  gName.textContent=gp.name; gDesc.innerHTML=gp.desc.split(" · ").map(t=>"<li>"+t+"</li>").join(""); document.getElementById("gFeatsH").hidden=gFeats.hidden=!(FEATS[gp.name]||[]).length; gFeats.innerHTML=(FEATS[gp.name]||[]).map(t=>"<li>"+t+"</li>").join(""); gPrice.innerHTML=fmt(gp.price)+" <small>"+CURRENCY+"</small>"; document.getElementById("gShip").textContent="+ أجرة التوصيل "+fmt(DELIVERY)+" "+CURRENCY; gAdd.textContent="أضف للسلة"; gWarn.hidden=true;
   gSw.innerHTML=""; gOpts.innerHTML=""; const m=!!gp.colors, o=!!gp.opts;
   gLabel.hidden=!m; gSw.hidden=!m; gOptLabel.hidden=!o; if(o) document.getElementById("gOptTitle").textContent=gp.optLabel+":"; gOpts.hidden=!o;
   if(m){
@@ -454,8 +485,8 @@ function openGate(i){
       } else { ms.hidden=ml.hidden=true; mt.hidden=false; }
       setOrder();
     };
-    names.forEach((n,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=n;b.onclick=()=>fillModels(k);bs.appendChild(b);});
-    ms.onchange=()=>{curModel=ms.value;setOrder();};
+    names.forEach((n,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=n;b.onclick=()=>{fillModels(k);gWarn.hidden=true;(ms.hidden?mt:ms).scrollIntoView({block:"center",behavior:"smooth"});};bs.appendChild(b);});
+    ms.onchange=()=>{curModel=ms.value;if(curModel)gWarn.hidden=true;setOrder();};
     if(names.length===1){fillModels(0); bl.hidden=bs.hidden=true;}
   }
   const pic=document.getElementById("gPic"); pic.querySelectorAll(".mk-svg,.mk-t").forEach(e=>e.remove());
@@ -504,13 +535,13 @@ function drawCart(){
   document.getElementById("cSub").textContent=fmt(sub)+" "+CURRENCY; document.getElementById("cShip").textContent=fmt(DELIVERY)+" "+CURRENCY; document.getElementById("cTot").textContent=fmt(sub+DELIVERY)+" "+CURRENCY;
   const box=document.getElementById("cItems"); box.innerHTML="";
   items.forEach((x,k)=>{ const p=prod(x.name), c=p.colors&&(p.colors.find(c=>c.n===x.color)||p.colors[0]), d=document.createElement("div"); d.className="ci";
-    d.innerHTML='<img alt=""><div><b></b><small></small><div class="ci-b"><span class="pr"></span><span class="qty"><button type="button" aria-label="زيادة">+</button><span></span><button type="button" aria-label="إنقاص">−</button></span></div></div>';
+    d.innerHTML='<img alt=""><div><b></b><small></small><div class="ci-b"><span class="pr"></span><span class="qty"><button type="button" aria-label="زيادة"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button><span></span><button type="button" aria-label="إنقاص"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 8h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button></span></div></div>';
     d.querySelector("img").src=c?c.img:p.img; d.querySelector("b").textContent=x.name; d.querySelector("small").textContent=extra(x); d.querySelector(".pr").textContent=fmt(p.price*x.q)+" "+CURRENCY; d.querySelector(".qty span").textContent=fmt(x.q);
     const [a,b]=d.querySelectorAll("button"); a.onclick=()=>{x.q++;drawCart();}; b.onclick=()=>{ if(--x.q<1) items.splice(k,1); drawCart(); if(!items.length) closeGate(); }; box.appendChild(d); });
-  document.getElementById("cOrder").href="https://wa.me/"+WA+"?text="+encodeURIComponent("مرحباً، أريد طلب:\n"+items.map((x,k)=>(k+1)+") "+x.name+(extra(x)?" ("+extra(x)+")":"")+" × "+x.q+" = "+en(prod(x.name).price*x.q)).join("\n")+"\n\nالمنتجات: "+en(sub)+"\nالتوصيل: "+en(DELIVERY)+"\nالمجموع: "+en(sub+DELIVERY));
+  document.getElementById("cOrder").href="https://wa.me/"+WA+"?text="+encodeURIComponent("مرحباً، أريد طلب:\n"+items.map((x,k)=>{ const p=prod(x.name); return "\nالمنتج "+(k+1)+": "+x.name+(x.color?"\nاللون: "+x.color:"")+(x.opt?"\n"+p.optLabel+": "+x.opt:"")+(x.brand?"\n"+p.brandLabel+": "+x.brand:"")+(x.model?"\n"+p.modelLabel+": "+x.model:"")+"\nالعدد: "+x.q+"\nالسعر: "+en(p.price*x.q); }).join("\n")+"\n\nالمنتجات: "+en(sub)+"\nالتوصيل: "+en(DELIVERY)+"\nالمجموع: "+en(sub+DELIVERY));
 }
 gAdd.onclick=()=>{
-  const ms=document.getElementById("gModel"); if(gp.brands && (!curBrand || (!ms.hidden && !curModel))){ gWarn.hidden=false; gWarn.scrollIntoView({block:"center"}); return; }
+  const ms=document.getElementById("gModel"); if(gp.brands && (!curBrand || (!ms.hidden && !curModel))){ gWarn.hidden=false; document.querySelector(".g-pick").scrollIntoView({block:"center"}); return; }
   gWarn.hidden=true; const n={name:gp.name,color:curColor,opt:curOpt,brand:curBrand,model:curModel}, f=items.find(x=>["name","color","opt","brand","model"].every(k=>(x[k]||"")===(n[k]||"")));
   f?f.q++:items.push({...n,q:1}); drawCart(); closeGate();
 };
